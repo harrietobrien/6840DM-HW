@@ -32,6 +32,7 @@ class DetectAnomalies:
         self.pred = None  # boolean np.ndarray
         self.params_ = {}
 
+
     def detect(
         self,
         W: int = 2000,
@@ -109,6 +110,7 @@ class DetectAnomalies:
         if gt.shape[0] != self.pred.shape[0]:
             raise ValueError("ground_truth_mask length mismatch.")
         pred = self.pred
+
         # TP (True Positive): predicted anomaly & actually anomaly
         TP = int(np.sum((pred == 1) & (gt == 1)))
         # FP (False Positive): predicted anomaly but actually normal
@@ -169,9 +171,11 @@ class DetectAnomalies:
 
 
 if __name__ == "__main__":
-    csv = Path("AG_NO3_fill_cells_remove_NAN.csv")
+    csv = Path("AG_NO3_fill_cells_remove_NAN-2.csv")
     det = DetectAnomalies(csv)
-    det.detect(W=2000, q=99.98, label_first_window=False, two_sided=False)
+    det.detect(W=2000, q=99.95, label_first_window=False, two_sided=False)
     print("Contiguous events:", det.contiguous_event_count())
     det.plot("anomalies.png")
+    gt = det.df["Student_Flag"].to_numpy(dtype=bool)
+    print(det.compute_metrics(gt))
     det.export_anomalies("anomalies_export.csv")

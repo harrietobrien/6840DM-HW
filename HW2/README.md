@@ -53,21 +53,17 @@
 
 ![Detected Anomalies](anomalies.png)
 
+### Metrics
 
-### Metrics (when ground truth mask available)
+```Python
+AnomalyMetrics(TP=13, FP=113, FN=128, TN=30536, P=141, N=30649, normal_accuracy=0.9963130934125094, anomaly_accuracy=0.09219858156028368)
+```
 
-Confusion Matrix Terms:
+- TP (True Positive): 13
+- FP (False Positive): 113
+- FN (False Negative): 128
+- TN (True Negative): 30,536
 
-- **TP (True Positive):** predicted anomaly & actually anomaly  
-- **FP (False Positive):** predicted anomaly but actually normal  
-- **FN (False Negative):** predicted normal but actually anomaly  
-- **TN (True Negative):** predicted normal & actually normal  
-
-From these:  
-
-- **Normal accuracy:** TN / (TN + FP)  
-- **Anomaly accuracy:** TP / (TP + FN)  
-
-**Target**:  
-- Normal accuracy ≥ 80%  
-- Anomaly accuracy ≥ 75%  
+From these counts:
+- Normal Accuracy = TN / (TN + FP) = 0.9963 (≈ 99.6%)
+- Anomaly Accuracy = TP / (TP + FN) = 0.0922 (≈ 9.2%)
